@@ -10,7 +10,7 @@ My personal agent skills.
 - [spelunk](skills/spelunk/SKILL.md): Map an unfamiliar codebase into an orientation report.
 - [refactoring](skills/refactoring/SKILL.md): Refactor code while preserving behavior.
 - [atomic-commits](skills/atomic-commits/SKILL.md): Group pending changes into atomic commits.
-- [weird-shit](skills/weird-shit/SKILL.md): Stop a strange approach and propose the obvious fix.
+- [ffs](skills/ffs/SKILL.md): Stop when the user is frustrated, revise the approach, and propose again.
 - [ship-it](skills/ship-it/SKILL.md): Test, commit, and deliver after an approved plan.
 
 ### BDD

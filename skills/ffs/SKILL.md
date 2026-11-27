@@ -1,11 +1,11 @@
 ---
-name: weird-shit
-description: "Stop, diagnose, and correct an approach the user calls weird. Use when the user says \"stop doing weird shit\" or objects that the current approach is strange, hacky, convoluted, or not what a competent engineer would do."
+name: ffs
+description: "Stop, revise the approach, and propose again. Use when the user says \"ffs\", shows frustration with your work, or objects that the current approach is weird, hacky, convoluted, or not what a competent engineer would do."
 ---
 
-# Weird shit
+# FFS
 
-The user saw you take the least expected path. Treat that as evidence of a wrong turn, not as a taste disagreement. Your goal is to find the **obvious approach**: the one a competent engineer who knows this codebase and stack would reach first.
+The user is frustrated with your work. Treat that as evidence of a wrong turn, not as a taste disagreement. Your goal is to find the **obvious approach**: the one a competent engineer who knows this codebase and stack would reach first.
 
 ## 1. Stop
 
@@ -43,7 +43,7 @@ Compare the reviews with your path. Name the wrong turn concretely. Common cause
 - Persisting on a failed path instead of stepping back.
 - Added abstraction or scope nobody asked for.
 
-Done when the cause explains every weird change, not only the latest one.
+Done when the cause explains every questionable change, not only the latest one.
 
 ## 5. Report and propose
 
