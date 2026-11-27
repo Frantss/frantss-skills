@@ -1,9 +1,9 @@
 ---
-name: ffs
-description: "Stop, revise the approach, and propose again. Use when the user says \"ffs\", shows frustration with your work, or objects that the current approach is weird, hacky, convoluted, or not what a competent engineer would do."
+name: lpm
+description: "Stop, revise the approach, and propose again. Use when the user says \"lpm\", shows frustration with your work, or objects that the current approach is weird, hacky, convoluted, or not what a competent engineer would do."
 ---
 
-# FFS
+# LPM
 
 The user is frustrated with your work. Treat that as evidence of a wrong turn, not as a taste disagreement. Your goal is to find the **obvious approach**: the one a competent engineer who knows this codebase and stack would reach first.
 
