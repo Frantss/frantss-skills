@@ -12,6 +12,7 @@ My personal agent skills.
 - [atomic-commits](skills/atomic-commits/SKILL.md): Group pending changes into atomic commits.
 - [lpm](skills/lpm/SKILL.md): Stop when the user is frustrated, revise the approach, and propose again.
 - [ship-it](skills/ship-it/SKILL.md): Test, commit, and deliver after an approved plan.
+- [record-demo](skills/record-demo/SKILL.md): Record a narrated demo video of the user flows a branch changes.
 
 ### BDD
 
