@@ -13,6 +13,8 @@ My personal agent skills.
 - [lpm](skills/lpm/SKILL.md): Stop when the user is frustrated, revise the approach, and propose again.
 - [ship-it](skills/ship-it/SKILL.md): Test, commit, and deliver after an approved plan.
 - [record-demo](skills/record-demo/SKILL.md): Record a narrated demo video of the user flows a branch changes.
+- [user-flows](skills/user-flows/SKILL.md): Map a user flow from the code and confirm its expected behavior.
+- [code-crawl](skills/code-crawl/SKILL.md): Trace a user flow through the code and report gaps as categorized bugs.
 
 ### BDD
 
