@@ -26,6 +26,7 @@ Bugs between functions do not show inside one function. Trace each item:
 
 - **Shared-state writes**: for each store write, cache update or reset, find what reads that state while the write occurs (mounted components, effects, subscriptions) and what they do in reaction. A reset can fire a mounted page's own redirect.
 - **Async order**: what happens when a request starts twice, or responses arrive out of order? List every trigger (button, Enter key, effect, retry). A disabled button guards only the button.
+- **Shared caches and keys**: for each cached query, memo or selector in the flow, find every other place that reads or writes the same key, including other flows. Check whether they store different data under it (other filters, another shape, expired or deleted items), and whether the key leaves out an input that changes the result. When the doc says data arrives already filtered and the flow shows unfiltered data, look for who else filled the cache before blaming a missing filter.
 - **Aliasing**: find in-place mutation (`push`, `sort`, property assignment) and who else holds that reference (initial state, constants, cached data).
 - **Values and boundaries**: money as floats, rounding, date and month boundaries. Run the code in your head with specific values.
 - **Promises after the last step**: follow resets and "start again" to the next screen.
@@ -68,4 +69,4 @@ Send the report in chat. When the user asks to save it, write it to their path o
 - A Question section has **Expected**, **Unknown** and **Settle** (what would answer it).
 - Confidence: `confirmed` (full path traced), `likely` (one link inferred), `suspected` (trace incomplete).
 - One cause is one finding; put its other symptoms under **Also**. Use short paths with line numbers.
-- Before you send, check that the summary counts, the table rows and the sections match. Do not correct the report in prose.
+- Before you send, check that the summary counts, the table rows and the sections match, and that every section uses the field list items. Do not correct the report in prose.

@@ -7,6 +7,6 @@ export type TotalsKeyInput = {
 };
 
 export function checkoutTotalsKey({ items, discountCents, shippingMethod }: TotalsKeyInput) {
-  const lines = items.map((line) => `${line.id}:${line.quantity}`).join(',');
+  const lines = items.map((line) => `${line.id}:${line.quantity}:${line.priceCents}`).join(',');
   return `${lines}|${discountCents}|${shippingMethod}`;
 }

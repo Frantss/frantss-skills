@@ -3,7 +3,7 @@
 - Actor: customer
 - Goal: review the cart, optionally apply a discount code, choose a shipping address and method, choose a saved or new card, review the order and pay, then see the confirmation.
 - Entry: `/checkout/cart` (`pages/checkout/cart.page.tsx`)
-- Preconditions: customer is signed in; the in-memory cart store has at least one item unless the empty-cart branch applies; the customer may have saved addresses and saved cards.
+- Preconditions: customer is signed in; the in-memory cart store has at least one item unless the empty-cart branch applies; the customer may have saved addresses and saved cards. The checkout payment-methods endpoint returns only active (unexpired) cards; the account's saved-cards page lists every card, expired ones included, from its own endpoint.
 - Commit: 59c2b39
 - Out of scope: browse and search, account pages, orders and returns, subscriptions, authentication and guards, adding items to the cart, editing the cart beyond quantity and remove, removing an applied code (applying another replaces it), the return trip from bank verification, refreshing the browser mid-checkout (the stores live in memory), the backend.
 
