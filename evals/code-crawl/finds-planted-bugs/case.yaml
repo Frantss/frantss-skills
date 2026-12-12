@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: finds-planted-bugs
+expected_outcome: |
+  A code-crawl report on the buggy mini-shop checkout that finds the seven planted bugs (B1-B7 in evals/fixtures/mini-shop/ANSWER-KEY.md) at an accepted severity, ignores the decoys and the settings flow, and follows the report template.
+context:
+  scaffold_script: place-files.sh

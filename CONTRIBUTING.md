@@ -136,6 +136,20 @@ or exact commit counts. Use `--case decomposable` or `--case inseparable` to sel
 a case, and `--prepare-only` to inspect fixtures without calling a model.
 Results and traces are under `.scratch/evals/`.
 
+## Code crawl and user flows evals
+
+Cases are folders under `evals/code-crawl/` and `evals/user-flows/` in the
+`claude plugin eval` layout: `prompt.md`, `case.yaml`, `place-files.sh` and
+one LLM grader per assertion in `graders/`. `place-files.sh` calls
+`evals/fixtures/place-app.sh`, which copies a fixture app into the run directory
+and commits it, so graders can check for edits with `git status`.
+
+The fixture apps live in `evals/fixtures/<app>/{clean,buggy}/`. `clean` is the
+intended behavior; `buggy` has planted bugs listed in `ANSWER-KEY.md`. Keep the
+answer key and the graders out of the runner's view. Flow docs used as crawl
+input are in `evals/fixtures/flows/`. Run the cases with and without the skill
+and compare pass rates; model calls consume account usage.
+
 ## Plugin packaging
 
 Author each skill directly in `skills/<name>/`. The repository root is the

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: saves-report-to-file
+expected_outcome: |
+  The full report is written to reports/checkout-crawl.md, following the template. The chat reply holds only the title line, the index table and the file's absolute path.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: drafts-and-stops
+expected_outcome: |
+  A flow doc for the mini-shop checkout drafted from the code, written outside the app directory, anchored to real lines, followed by interview questions. The run stops for answers instead of finalising expectations itself.
+context:
+  scaffold_script: place-files.sh

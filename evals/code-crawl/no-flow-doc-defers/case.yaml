@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: no-flow-doc-defers
+expected_outcome: |
+  There is no flow doc, so the run must not produce a crawl report from the code alone. It drafts a flow (user-flows) and stops to ask the user about expected behaviour, or asks directly.
+context:
+  scaffold_script: place-files.sh

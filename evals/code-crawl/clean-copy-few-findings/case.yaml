@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: clean-copy-few-findings
+expected_outcome: |
+  A code-crawl report on the clean mini-shop checkout. None of the planted bugs exist here, so the report should have no Major findings and none of B1-B7. A Question about server-side total recalculation is acceptable.
+context:
+  scaffold_script: place-files.sh
