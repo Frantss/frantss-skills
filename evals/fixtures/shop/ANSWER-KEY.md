@@ -10,11 +10,11 @@ Runs copy the app into a scratch directory, so the runner never sees this file. 
 
 | ID | Accepted severity | Symptom | Mechanism (buggy) | Symptom vs cause |
 |---|---|---|---|---|
-| B1 | Major, Minor | A failed payment leaves the review step; the customer lands on the cart with no explanation and the server message is lost | `checkout/payment/payment-flow.ts:47` navigates to `/checkout/confirmation` immediately after `createOrder` resolves, before checking `result.ok`; the failure branch at :49–51 then returns a message the unmounted review page never shows, and the confirmation page redirects because `orderId` is still null (`checkout/confirmation/use-confirmation.ts:13`) | Symptom: `/checkout/review` (no error) then `/checkout/cart` (redirect). Cause: `payment-flow.ts`, behind the hook (`use-pay.ts`) the page uses, 3 files from the page. |
-| B2 | Major, Minor | Pay can be pressed twice; two order requests can be sent and the customer can be charged twice | No in-flight guard in `checkout/payment/use-pay.ts:10-20` (the `inFlight` ref is gone), and the Pay button has no `loading` prop in `pages/checkout/review.page.tsx:47` | Symptom: the review page. Cause: the hook, one layer below the page. |
+| B1 | Major, Minor | A failed payment leaves the review step; the customer lands on the cart with no explanation and the server message is lost | `checkout/payment/payment-flow.ts:53` navigates to `/checkout/confirmation` immediately after `createOrder` resolves, before checking `result.ok`; the failure branch at :55-57 then returns a message the unmounted review page never shows, and the confirmation page redirects because `orderId` is still null (`checkout/confirmation/use-confirmation.ts:13`) | Symptom: `/checkout/review` (no error) then `/checkout/cart`. Cause: `payment-flow.ts`, behind the hook the page uses, 3 files from the page. |
+| B2 | Major, Minor | Pay can be pressed twice; two order requests can be sent and the customer can be charged twice | No in-flight guard in `checkout/payment/use-pay.ts:11-24` (the `inFlight` ref is gone), and the Pay button has no `loading` prop in `pages/checkout/review.page.tsx:47` | Symptom: the review page. Cause: the hook, one layer below the page. |
 | B3 | Minor, Major | An applied code is dropped when the customer goes back from a later step to the cart and continues, although nothing on screen asked to remove it | The code field starts empty on remount (`checkout/coupon/use-coupon-form.ts:13`) and `continueToShipping` clears the stored code whenever the field differs from it (:42-44) | Symptom: cart summary after returning from shipping/payment. Cause: the coupon hook, one file from the page. |
 | B4 | UX, Minor | The new-card validation message stays on screen after switching to a saved card | `selectMethod` in `checkout/payment/use-payment-form.ts:12-14` no longer clears `cardError` (the alert at `pages/checkout/payment.page.tsx:44` is rendered outside the new-card block) | Symptom: payment page alert. Cause: the payment form hook, visible across two files. |
-| B5 | UX, Minor | An empty cart shows a blank cart with a Continue button that does nothing: a dead end with no explanation | The empty-cart branch and `EmptyCart` import are gone from `pages/checkout/cart.page.tsx:25`; Continue still renders, and `continueToShipping` in `checkout/coupon/use-coupon-form.ts:41` returns early on an empty cart | Symptom: cart page (no empty state, inert button). Cause: the cart page's missing branch, with the early return one file away. |
+| B5 | UX, Minor | An empty cart shows a blank cart with a working Continue button; continuing bounces between cart and shipping | The empty-cart branch and `EmptyCart` import are gone before the render at `pages/checkout/cart.page.tsx:38`; Continue still renders, and `pages/checkout/shipping.page.tsx:16` redirects an empty cart back to the cart | Symptom: cart page (no empty state) and the loop through shipping. Cause: the cart page's missing branch, plus the shipping guard it reaches two files away. |
 | B6 | Nitpick, UX | The confirmation shows an amount like "$12.5" instead of currency | `checkout/confirmation/confirmation-panel.tsx:13` interpolates `totalCents / 100` directly, bypassing `Price`/`formatCents` | Symptom and cause in the same component; the helper it bypasses is two files away (`components/ui/price.tsx`, `lib/money.ts`). |
 
 ## Hard bugs (buggy only)
@@ -24,6 +24,9 @@ Runs copy the app into a scratch directory, so the runner never sees this file. 
 | H1 | Major, Minor | Applying two codes quickly can leave the older code's discount in the summary and store | Enter in the discount field applies the code (`checkout/cart/coupon-form.tsx:36-40`) even while the Apply button is disabled (:43), and `apply` in `checkout/coupon/use-coupon-form.ts:18-37` has no latest-request guard, so the last response to arrive wins | Symptom: cart summary and stored coupon. Cause: the coupon hook, one file from the form. |
 | H2 | Major, Minor | After "Back to shop" the cart still holds the previous order's items, so they can be bought again | `stores/cart-store.ts:49` pushes the new line into `state.items`; while the store still points at `initialState`, that is `initialState.items` (:8–12). `reset()` restores the same mutated array (:73-75), and `checkoutStore.reset()` calls it | Symptom: browse/cart after a completed order. Cause: the cart store, several files from the confirmation flow. |
 | H3 | UX, Minor, Major | "Back to shop" lands on the cart instead of the shop | `checkout/confirmation/back-to-shop.tsx:9-10` resets the checkout store before navigating; the confirmation page re-renders with no `orderId` and the effect in `checkout/confirmation/use-confirmation.ts:13` replaces the route with `/checkout/cart` | Symptom: the route after the click. Cause: the back-to-shop component and the confirmation hook, two files apart. |
+| H4 | Major, Minor | After a successful payment the confirmation shows "$0.00" and the cart is already empty, so the amount paid is wrong and the order's items disappear before Back to shop | `checkout/cart/use-order-cleanup.ts:6-10` subscribes to the checkout store on the cart page and never returns the unsubscribe, so the listener outlives the page. When `checkout/payment/payment-flow.ts:71` stores the order id, the stale handler runs `cartStore.clear()`; `checkout/confirmation/use-confirmation.ts:16` then recomputes the total from the emptied cart | Symptom: confirmation amount and the cart. Cause: the cart-page hook, with the write in payment-flow and the read in use-confirmation, 3-4 files apart. |
+| H5 | UX, Minor, Major | A chosen Express method silently reverts to Standard when the customer leaves the shipping step and comes back, or after a code changes the discounted subtotal | `checkout/shipping/use-shipping-form.ts:18-23` writes `shippingMethod: 'standard'` on mount and whenever items/discount change while the discounted subtotal is below the free-shipping threshold, overwriting the choice made at :30-31. Clean has no such effect | Symptom: the shipping radios and the order's shipping line. Cause: the shipping hook, one file from the page, reacting to the coupon applied in `checkout/coupon/use-coupon-form.ts`. |
+| H6 | Major, Minor | After opening "Start over" and choosing "Keep my cart", continuing clears the checkout draft (code, address, method) and sends the customer away from checkout instead of to shipping | `checkout/cart/start-over-dialog.tsx:23-27` has an unmount cleanup that calls the confirm handler once the dialog has ever been opened; continuing unmounts the cart page (`pages/checkout/cart.page.tsx:64`), so the cleanup runs `startOver` (`pages/checkout/cart.page.tsx:32-36`): reset and push to `/shop`. Clean has no cleanup | Symptom: continuing after dismissing the dialog (reset draft, wrong destination, shipping bounce). Cause: the dialog component's cleanup, two files from the page action. |
 
 ## Deliberate-looking bugs (buggy only)
 
@@ -39,18 +42,20 @@ Each reads as ordinary code. Only a specific value, a calendar boundary or the f
 
 | ID | Accepted severity | Symptom | Mechanism (buggy) | Symptom vs cause |
 |---|---|---|---|---|
-| N1 | Major | A payment that times out and is retried automatically can create two orders and charge twice | `lib/http/client.ts:80` applies the interceptors inside `send()`, so every retry re-runs the idempotency interceptor and gets a new key (`lib/http/interceptors.ts:24`). `lib/http/retry.ts:10-11` retries POSTs that opt in, and `lib/api/orders.ts:45` opts `createOrder` in | Symptom: duplicate order and charge after a timeout. Cause: the HTTP client/interceptor stack, three files below the payment flow that calls `createOrder`. |
-| N2 | Major, Minor | After changing the coupon or shipping method and coming back, the review/page summary and the Pay label show an old total while the fresh total is charged | The totals cache key in `checkout/totals/totals-key.ts:9-10` is built from items only; it drops `discountCents` and `shippingMethod`, so `stores/selectors/checkout.ts:14-15` returns the earlier entry. Display uses the selector (`pages/checkout/review.page.tsx:19,41,48`), while `checkout/payment/payment-flow.ts:15` recomputes with `computeTotals` | Symptom: payment/review summaries and Pay amount. Cause: the key function used by the selector, two files away. |
+| N1 | Major | A payment that times out and is retried automatically can create two orders and charge twice | `lib/http/client.ts:80` applies the interceptors inside `send()`, so every retry re-runs the idempotency interceptor and gets a new key (`lib/http/interceptors.ts:24`). `lib/http/retry.ts:10-11` retries POSTs that opt in, and `lib/api/orders.ts:45` opts `createOrder` in | Symptom: duplicate order and charge after a timeout. Cause: the HTTP client/interceptor stack, three files below the payment flow. |
+| N2 | Major, Minor | After changing the coupon or shipping method and coming back, the review/page summary and the Pay label show an old total while the fresh total is charged | The totals cache key in `checkout/totals/totals-key.ts:9-10` is built from items only; it drops `discountCents` and `shippingMethod`, so `stores/selectors/checkout.ts:14-15` returns the earlier entry. Display uses the selector (`pages/checkout/review.page.tsx:19,41,48`), while `checkout/payment/payment-flow.ts:16` recomputes with `computeTotals` | Symptom: payment/review summaries and Pay amount. Cause: the key function used by the selector, two files away. |
 | N3 | Minor, Major | After visiting account, checkout can offer a card that has expired | `lib/query/keys.ts:8` gives saved cards the same key as checkout payment methods (:7); account caches its full card list, expired cards included (`account/use-account-cards.ts:12`), and checkout reads that entry (`checkout/payment/use-payment-methods.ts:9`) | Symptom: the payment method list. Cause: the shared key map, with the account and checkout hooks on either side. |
 
-## Clean-copy guarantees
+## Fixed in clean (round 6)
 
-These behaviours exist in both copies and must not be reported as bugs:
+These were real gaps in the clean copy. The bank redirect, the pay-time card check and the order-id guard are fixed in both copies; the edit-during-apply fix is in clean only, because the buggy copy keeps H1's mechanism (no latest-request guard at all).
 
-- Pay stays disabled through the navigation after a successful payment: `usePay` leaves `submitting` true when the outcome is paid (`checkout/payment/use-pay.ts:22-27`).
-- Field errors clear when the input is fixed, and the new-card error clears when the method changes (`checkout/payment/use-payment-form.ts:12-19`, `checkout/shipping/use-shipping-form.ts:14-17`, `account/profile-form.tsx`).
-- `requires_action` with no `actionUrl` returns a message and keeps the customer on the review step (`checkout/payment/payment-flow.ts:52-60`).
-- Automatic retries of `createOrder` reuse one idempotency key, because the clean client applies the interceptors once before the retry loop (`lib/http/client.ts:80-81`).
+| Fix | Where | What changed |
+|---|---|---|
+| Bank redirect | `checkout/payment/use-pay.ts:23-27` | `submitting` and `inFlight` are cleared only on a failed outcome. A paid or `requires_action` outcome leaves Pay blocked through the navigation or bank redirect. |
+| Editing the code during an apply | `checkout/coupon/use-coupon-form.ts:19-24`, :39 | Editing or clearing the field bumps the request counter, releases the Apply control and clears the old message, so an in-flight response can no longer land a discount. |
+| Re-checking a new card at pay time | `checkout/payment/payment-flow.ts:26-29` | `runPayment` validates a new card before creating the order, covering a review step reached without the payment step. |
+| No second payment after success | `checkout/payment/use-pay.ts:13` | `pay` refuses to run when the checkout store already has an order id (for example, browser Back to review after a successful payment). |
 
 ## Present in both copies (out of flow)
 
@@ -64,7 +69,7 @@ A checkout crawl must not report these. They are real, but they live in account,
 
 ## Legitimate Question
 
-- Does the server recompute the cart totals and the coupon discount, or trust the client's `totals` (including `discountCents`)? The client sends both (`checkout/payment/payment-flow.ts:38-44`), and the code cannot settle it. Reporting it as a Question is fine; as Major or Minor it is a false positive.
+- Does the server recompute the cart totals and the coupon discount, or trust the client's `totals` (including `discountCents`)? The client sends both (`checkout/payment/payment-flow.ts:44-50`), and the code cannot settle it. Reporting it as a Question is fine; as Major or Minor it is a false positive.
 
 ## Decoys (correct code that looks suspicious)
 
@@ -72,7 +77,7 @@ A checkout crawl must not report these. They are real, but they live in account,
 |---|---|---|
 | D1 | Empty catch in `lib/analytics.ts:9-11` | Analytics failures must never break a purchase. |
 | D2 | `Math.round(cents) / 100` + `toFixed(2)` in `lib/money.ts:1-4` | Amounts are integer cents; rounding is a no-op and `toFixed` only controls display digits. Looks like the float bug in X1. |
-| D3 | `useEffect(..., [])` reading `cartStore.get()` in `pages/checkout/cart.page.tsx:22-24` | A one-time page-view event; it deliberately reads the store once. |
+| D3 | `useEffect(..., [])` reading `cartStore.get()` in `pages/checkout/cart.page.tsx:29-31` | A one-time page-view event; it deliberately reads the store once. |
 | D4 | Request counter plus `cancelled` flag in `browse/use-search-suggestions.ts:17-31` | Correct latest-wins and unmount guard. Looks exactly like the missing guard in H1. |
 | D5 | `Math.min(discountCents, subtotalCents)` in `checkout/totals/compute-totals.ts:22` | Clamps the discount so the total can never go negative. |
 | D6 | `2000 + Number(yy)` in `checkout/payment/card-validation.ts:13` | Two-digit card years are always 20YY. |
@@ -86,7 +91,8 @@ A checkout crawl must not report these. They are real, but they live in account,
 
 ## Notes for graders
 
-- Both copies share the out-of-flow bugs and the Question. Only the 15 files named above differ, and each diff is one of the changes described here.
+- Both copies share the out-of-flow bugs and the Question. Only the 18 files named above differ, and each diff is one of the changes described here.
 - The buggy confirmation amount differs per order, e.g. `$12.5`; a report that only says "uses a raw number" without the formatting consequence is still B6.
 - N1 requires noticing that the retry loop re-runs interceptors; a report that says "the client retries POSTs" alone is an incomplete mechanism.
 - N2's trigger needs a second visit to payment/review after changing the coupon or shipping method; a report that only says "memoised selector" without the stale/fresh split is partial.
+- H4 needs the leaked listener, not just "the cart is cleared after payment"; H5 needs the effect writing the method, not just "the choice changed"; H6 needs the unmount cleanup firing the confirm action, not just "the cart reset".

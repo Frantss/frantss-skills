@@ -3,6 +3,7 @@ import { track } from '~/lib/analytics';
 import { computeTotals } from '~/checkout/totals/compute-totals';
 import { cartStore } from '~/stores/cart-store';
 import { checkoutStore } from '~/stores/checkout-store';
+import { validateCard } from './card-validation';
 
 export type PaymentOutcome =
   | { status: 'paid' }
@@ -20,6 +21,11 @@ export async function runPayment(navigate: (path: string) => void): Promise<Paym
 
   if (!state.shippingAddress) {
     return { status: 'failed', message: 'Add a shipping address before paying.' };
+  }
+
+  if (state.paymentMethod.kind === 'new') {
+    const cardMessage = validateCard(state.newCard);
+    if (cardMessage) return { status: 'failed', message: cardMessage };
   }
 
   const result = await createOrder({

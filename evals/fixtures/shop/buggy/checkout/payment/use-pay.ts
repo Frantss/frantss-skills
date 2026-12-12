@@ -1,5 +1,6 @@
 import { useRouter } from 'next/router';
 import { useState } from 'react';
+import { checkoutStore } from '~/stores/checkout-store';
 import { runPayment } from './payment-flow';
 
 export function usePay() {
@@ -8,6 +9,8 @@ export function usePay() {
   const [error, setError] = useState<string | null>(null);
 
   async function pay() {
+    if (checkoutStore.get().orderId) return;
+
     setSubmitting(true);
     setError(null);
 
@@ -15,11 +18,10 @@ export function usePay() {
       void router.push(path);
     });
 
-    if (outcome.status === 'paid') return;
-
-    setSubmitting(false);
-
-    if (outcome.status === 'failed') setError(outcome.message);
+    if (outcome.status === 'failed') {
+      setSubmitting(false);
+      setError(outcome.message);
+    }
   }
 
   return { pay, submitting, error };

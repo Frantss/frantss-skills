@@ -16,6 +16,13 @@ export function useCouponForm() {
   const latestRequest = useRef(0);
   const subtotalCents = selectSubtotalCents(items);
 
+  function updateInput(value: string) {
+    latestRequest.current += 1;
+    setInput(value);
+    setApplying(false);
+    if (error) setError(null);
+  }
+
   async function apply() {
     const code = input.trim();
     if (code.length === 0) {
@@ -48,7 +55,7 @@ export function useCouponForm() {
 
   return {
     input,
-    setInput,
+    setInput: updateInput,
     error,
     applying,
     apply,

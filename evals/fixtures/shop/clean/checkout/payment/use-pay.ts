@@ -1,5 +1,6 @@
 import { useRouter } from 'next/router';
 import { useRef, useState } from 'react';
+import { checkoutStore } from '~/stores/checkout-store';
 import { runPayment } from './payment-flow';
 
 export function usePay() {
@@ -9,7 +10,7 @@ export function usePay() {
   const inFlight = useRef(false);
 
   async function pay() {
-    if (inFlight.current) return;
+    if (inFlight.current || checkoutStore.get().orderId) return;
 
     inFlight.current = true;
     setSubmitting(true);
@@ -19,12 +20,11 @@ export function usePay() {
       void router.push(path);
     });
 
-    if (outcome.status === 'paid') return;
-
-    inFlight.current = false;
-    setSubmitting(false);
-
-    if (outcome.status === 'failed') setError(outcome.message);
+    if (outcome.status === 'failed') {
+      inFlight.current = false;
+      setSubmitting(false);
+      setError(outcome.message);
+    }
   }
 
   return { pay, submitting, error };
