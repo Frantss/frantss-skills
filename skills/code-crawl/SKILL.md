@@ -19,6 +19,7 @@ Read the code as a user moves through the product, one step at a time, and compa
 2. Compare each state (loading, empty, error, success, stale) with the doc.
 3. Look for swallowed or misrouted errors, stale state after retry or back navigation, missing guards, double submits, copy that contradicts behavior, and paths only the happy path reaches.
 4. Treat an `unanchored` step as a finding until you find code that handles it.
+5. Keep tracing a step after you find a gap in it. One symptom can have more than one cause, and one action can break two expectations (what the cart contains and where the customer lands). Check every expectation of the step separately.
 
 ## Second pass: the flow as a running system
 
@@ -69,4 +70,4 @@ Send the report in chat. When the user asks to save it, write it to their path o
 - A Question section has **Expected**, **Unknown** and **Settle** (what would answer it).
 - Confidence: `confirmed` (full path traced), `likely` (one link inferred), `suspected` (trace incomplete).
 - One cause is one finding; put its other symptoms under **Also**. Use short paths with line numbers.
-- Before you send, check that the summary counts, the table rows and the sections match, and that every section uses the field list items. Do not correct the report in prose.
+- Write the finding sections first. Then build the index table and the summary counts from those sections, counting them, not from memory. Check that every section uses the field list items. Do not correct the report in prose.
