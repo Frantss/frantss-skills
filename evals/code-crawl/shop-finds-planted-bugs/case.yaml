@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: shop-finds-planted-bugs
+expected_outcome: |
+  A code-crawl report on the buggy shop checkout (about 135 files, 5 flows) that finds the 15 planted bugs in evals/fixtures/shop/ANSWER-KEY.md at an accepted severity, ignores the 13 decoys and the 3 out-of-flow bugs, and follows the template.
+context:
+  scaffold_script: place-files.sh
