@@ -61,7 +61,9 @@ export default function CartPage() {
         <Button variant="ghost" onClick={() => setStartOverOpen(true)}>
           Start over
         </Button>
-        <Button onClick={coupon.continueToShipping}>Continue to shipping</Button>
+        <Button onClick={coupon.continueToShipping} disabled={coupon.applying}>
+          Continue to shipping
+        </Button>
       </div>
       <StartOverDialog
         open={startOverOpen}

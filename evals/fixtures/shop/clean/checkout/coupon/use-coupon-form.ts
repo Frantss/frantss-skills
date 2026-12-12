@@ -1,5 +1,5 @@
 import { useRouter } from 'next/router';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { track } from '~/lib/analytics';
 import { selectSubtotalCents } from '~/stores/selectors/cart';
 import { useCart } from '~/stores/cart-store';
@@ -22,6 +22,12 @@ export function useCouponForm() {
     setApplying(false);
     if (error) setError(null);
   }
+
+  useEffect(() => {
+    return () => {
+      latestRequest.current += 1;
+    };
+  }, []);
 
   async function apply() {
     const code = input.trim();

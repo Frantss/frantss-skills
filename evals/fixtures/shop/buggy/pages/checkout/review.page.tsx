@@ -5,10 +5,12 @@ import { Alert } from '~/components/ui/alert';
 import { Button } from '~/components/ui/button';
 import { Price } from '~/components/ui/price';
 import { usePay } from '~/checkout/payment/use-pay';
+import { usePaymentMethods } from '~/checkout/payment/use-payment-methods';
 import { ReviewDetails } from '~/checkout/review/review-details';
 import { ReviewLines } from '~/checkout/review/review-lines';
 import { ReviewSummary } from '~/checkout/review/review-summary';
 import { useCheckoutTotals } from '~/checkout/totals/use-checkout-totals';
+import { formatCardBrand, formatCardEnding } from '~/lib/format';
 import { useCart } from '~/stores/cart-store';
 import { useCheckout } from '~/stores/checkout-store';
 
@@ -18,6 +20,14 @@ export default function ReviewPage() {
   const { shippingAddress, shippingMethod, paymentMethod } = useCheckout();
   const totals = useCheckoutTotals();
   const { pay, error } = usePay();
+  const { options } = usePaymentMethods();
+  const selectedCard =
+    paymentMethod.kind === 'saved'
+      ? options.find((option) => option.id === paymentMethod.cardId)
+      : undefined;
+  const savedCardLabel = selectedCard
+    ? `${formatCardBrand(selectedCard.brand)} ${formatCardEnding(selectedCard.last4)}`
+    : undefined;
 
   useEffect(() => {
     if (items.length === 0) {
@@ -37,6 +47,7 @@ export default function ReviewPage() {
         address={shippingAddress}
         shippingMethod={shippingMethod}
         paymentMethod={paymentMethod}
+        savedCardLabel={savedCardLabel}
       />
       <ReviewSummary totals={totals} />
       {error ? <Alert tone="error">{error}</Alert> : null}

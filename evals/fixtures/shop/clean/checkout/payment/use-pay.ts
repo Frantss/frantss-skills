@@ -10,7 +10,11 @@ export function usePay() {
   const inFlight = useRef(false);
 
   async function pay() {
-    if (inFlight.current || checkoutStore.get().orderId) return;
+    if (checkoutStore.get().orderId) {
+      void router.push('/checkout/confirmation');
+      return;
+    }
+    if (inFlight.current) return;
 
     inFlight.current = true;
     setSubmitting(true);

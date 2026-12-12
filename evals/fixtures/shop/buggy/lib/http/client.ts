@@ -77,7 +77,11 @@ export async function request<T>(path: string, options: RequestOptions = {}): Pr
   const timeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS;
   const retries = resolveRetryCount(method, options);
   const context = createContext(path, method, options);
-  const send = () => dispatch<T>(applyInterceptors(context), timeoutMs);
+  const send = () => {
+    const headers = { ...context.headers };
+    delete headers['Idempotency-Key'];
+    return dispatch<T>(applyInterceptors({ ...context, headers }), timeoutMs);
+  };
 
   let result = await send();
   for (let attempt = 0; attempt < retries; attempt += 1) {

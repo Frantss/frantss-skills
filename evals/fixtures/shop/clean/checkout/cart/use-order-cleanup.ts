@@ -4,8 +4,11 @@ import { checkoutStore } from '~/stores/checkout-store';
 
 export function useOrderCleanup() {
   useEffect(() => {
+    let previousOrderId = checkoutStore.get().orderId;
     const unsubscribe = checkoutStore.subscribe(() => {
-      if (checkoutStore.get().orderId) cartStore.clear();
+      const orderId = checkoutStore.get().orderId;
+      if (orderId && orderId !== previousOrderId) cartStore.clear();
+      previousOrderId = orderId;
     });
     return unsubscribe;
   }, []);

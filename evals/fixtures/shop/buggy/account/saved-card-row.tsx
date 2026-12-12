@@ -21,6 +21,7 @@ export function SavedCardRow({ card, removing = false, onRemove }: SavedCardRowP
         <span>{maskCard(card.last4)}</span>
         <span>Expires {formatMonthYear(card.expiryMonth, card.expiryYear)}</span>
         {expired ? <Badge tone="warning">Expired</Badge> : null}
+        {card.status === 'removed' ? <Badge tone="danger">Removed</Badge> : null}
         {card.isDefault ? <Badge tone="success">Default</Badge> : null}
       </div>
       {onRemove ? (

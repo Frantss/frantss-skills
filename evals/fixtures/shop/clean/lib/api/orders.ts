@@ -40,10 +40,14 @@ export type OrderListResponse = {
   totalPages: number;
 };
 
-export function createOrder(input: CreateOrderInput): Promise<ApiResult<CreateOrderResponse>> {
+export function createOrder(
+  input: CreateOrderInput,
+  idempotencyKey: string,
+): Promise<ApiResult<CreateOrderResponse>> {
   return http.post<CreateOrderResponse>('/orders', input, {
     idempotency: true,
     timeoutMs: 20_000,
+    headers: { 'Idempotency-Key': idempotencyKey },
   });
 }
 

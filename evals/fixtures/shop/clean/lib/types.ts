@@ -54,6 +54,7 @@ export type SavedCard = {
   expiryMonth: number;
   expiryYear: number;
   isDefault: boolean;
+  status: 'active' | 'removed';
 };
 
 export type PaymentMethodOption = {

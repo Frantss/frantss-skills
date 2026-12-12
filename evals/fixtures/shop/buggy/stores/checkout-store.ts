@@ -10,6 +10,7 @@ export type CheckoutState = {
   paymentMethod: PaymentMethod;
   newCard: CardInput;
   orderId: string | null;
+  idempotencyKey: string | null;
 };
 
 const initialState: CheckoutState = {
@@ -20,6 +21,7 @@ const initialState: CheckoutState = {
   paymentMethod: { kind: 'new' },
   newCard: { number: '', expiry: '', cvc: '' },
   orderId: null,
+  idempotencyKey: null,
 };
 
 let state = initialState;

@@ -28,6 +28,11 @@ export async function runPayment(navigate: (path: string) => void): Promise<Paym
     if (cardMessage) return { status: 'failed', message: cardMessage };
   }
 
+  const idempotencyKey = state.idempotencyKey ?? crypto.randomUUID();
+  if (state.idempotencyKey === null) {
+    checkoutStore.set({ idempotencyKey });
+  }
+
   const result = await createOrder({
     lines: lines.map((line) => ({
       id: line.id,
@@ -48,7 +53,7 @@ export async function runPayment(navigate: (path: string) => void): Promise<Paym
       taxCents: totals.taxCents,
       totalCents: totals.totalCents,
     },
-  });
+  }, idempotencyKey);
 
   if (!result.ok) {
     track('payment_failed', { code: state.couponCode });
@@ -66,7 +71,7 @@ export async function runPayment(navigate: (path: string) => void): Promise<Paym
     };
   }
 
-  checkoutStore.set({ orderId: result.data.orderId });
+  checkoutStore.set({ orderId: result.data.orderId, idempotencyKey: null });
   track('payment_succeeded', { totalCents: totals.totalCents });
   navigate('/checkout/confirmation');
   return { status: 'paid' };

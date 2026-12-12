@@ -9,7 +9,10 @@ export function usePay() {
   const [error, setError] = useState<string | null>(null);
 
   async function pay() {
-    if (checkoutStore.get().orderId) return;
+    if (checkoutStore.get().orderId) {
+      void router.push('/checkout/confirmation');
+      return;
+    }
 
     setSubmitting(true);
     setError(null);

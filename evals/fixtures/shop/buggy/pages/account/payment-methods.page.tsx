@@ -12,7 +12,7 @@ export default function PaymentMethodsPage() {
     <main>
       <PageHeader
         title="Saved cards"
-        description="Cards you have saved for faster checkout. Expired cards stay here until you remove them."
+        description="Cards you have saved for faster checkout. Expired or removed cards stay here until you delete them."
       />
       <AccountNav />
       {errors.length > 0 ? <Alert tone="error">{errors[0]?.message}</Alert> : null}

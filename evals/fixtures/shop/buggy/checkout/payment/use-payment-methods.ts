@@ -1,4 +1,5 @@
 import { listPaymentMethods } from '~/lib/api/payment-methods';
+import { isCardExpired } from '~/lib/dates';
 import { queryKeys } from '~/lib/query/keys';
 import { useQuery } from '~/lib/query/use-query';
 
@@ -11,8 +12,12 @@ export function usePaymentMethods() {
     staleTimeMs: STALE_TIME_MS,
   });
 
+  const options = (query.data ?? []).filter(
+    (option) => !isCardExpired(option.expiryMonth, option.expiryYear),
+  );
+
   return {
-    options: query.data ?? [],
+    options,
     loading: query.loading,
     errors: query.errors,
   };
