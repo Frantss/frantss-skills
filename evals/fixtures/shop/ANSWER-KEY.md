@@ -62,6 +62,31 @@ These were real gaps found in the clean copy. Unless noted, the fix is in both c
 | Expired cards at checkout | `checkout/payment/use-payment-methods.ts:15-17` | The checkout list filters expired cards with `isCardExpired` as a client guard. N3's old expired-card symptom is gone; the shared-key bug now shows removed cards instead. |
 | Applying a code and leaving | `checkout/coupon/use-coupon-form.ts:26-30` (clean only; H1 keeps buggy's missing guard), `pages/checkout/cart.page.tsx:67` | An unmount invalidates an in-flight apply, and Continue to shipping is disabled while a code applies, so a late response cannot land on the next step or after Start over. |
 
+## Likelihood and effort
+
+Accepted ratings for each planted bug, as a real user of the checkout would hit it. A rating outside these is a calibration miss, not a wrong finding.
+
+| ID | Accepted likelihood | Accepted effort | Trigger |
+|---|---|---|---|
+| B1 | common, occasional | S | any declined or failed payment |
+| B2 | occasional, rare | S | pressing Pay twice before the first response |
+| B3 | occasional | S, M | going back to the cart after applying a code, then continuing |
+| B4 | occasional | S | a new-card validation error, then choosing a saved card |
+| B5 | occasional | S | opening the cart with no items |
+| B6 | common, occasional | S | any order whose total has a trailing zero in cents |
+| H1 | rare | S, M | a second apply (Enter) while the first request is in flight |
+| H2 | common, occasional | S, M | completing an order, then "Back to shop" |
+| H3 | common, occasional | S, M | pressing "Back to shop" on the confirmation |
+| H4 | common | S | completing any order after the cart page was shown |
+| H5 | occasional | S, M | choosing Express, then returning to shipping or changing the discount |
+| H6 | occasional, rare | S | opening "Start over", keeping the cart, then continuing |
+| X1 | occasional | S | a coupon whose dollar value hits a float edge (0.29, 0.57, 1.15) |
+| X2 | occasional, rare | S | paying with a card in its last valid month |
+| N1 | rare | M, L | a createOrder timeout followed by an automatic retry |
+| N2 | occasional | S | changing the coupon or shipping method, then returning to review |
+| N3 | rare, occasional | S | visiting account with a removed card, then checkout |
+| N4 | occasional | S | a discount that takes the subtotal below the free-shipping threshold |
+
 ## Clean-copy guarantees
 
 These behaviours exist in the clean copy; where a planted bug overrides one in buggy, the tables above name it. Do not report them as findings in clean:
