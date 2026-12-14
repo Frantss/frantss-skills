@@ -34,7 +34,11 @@ Bugs between functions do not show inside one function. Trace each item:
 
 Report what the code cannot show (backend, runtime data) as a Question. Every finding needs a trace that shows the code involved and the order in which it runs.
 
-## Severity
+## Rating a finding
+
+Rate every finding on three separate axes. Keep them independent: a rare bug can still be Major, and a common one can be a Nitpick. Together they let the reader sort by risk and by cost.
+
+### Impact (severity)
 
 - **Major**: the flow cannot complete, data is lost or wrong, or money, auth or permissions fail.
 - **Minor**: wrong behavior with a workaround, or only on an uncommon branch.
@@ -44,6 +48,22 @@ Report what the code cannot show (backend, runtime data) as a Question. Every fi
 
 When unsure between two levels, choose the lower one and say why.
 
+### Likelihood
+
+How often a real user of this flow hits it. Base it on the **Trigger** (what has to happen), not on the impact.
+
+- **common**: the main path, or most users who do this step.
+- **occasional**: an ordinary but specific condition: a coupon, going back a step, a saved card, a value in a certain range, a date near a boundary.
+- **rare**: needs timing, a failure or an unusual sequence: two actions within a request's lifetime, a network timeout or retry, visiting another flow first.
+
+### Effort to fix
+
+- **S**: a line or two in one place, no other caller affected.
+- **M**: several files, a shared helper, hook or store, or callers in other flows to check.
+- **L**: a design change: state ownership, a backend or API contract, a product decision.
+
+Questions take no likelihood or effort (`-`).
+
 ## Report
 
 Send the report in chat. When the user asks to save it, write it to their path or to `<scratchpad>/crawls/<flow>-<sha>.md` (add `-2`, `-3` instead of overwriting), and reply with only the title, summary line, table and path.
@@ -52,12 +72,13 @@ Send the report in chat. When the user asks to save it, write it to their path o
 ## Code crawl: <Flow>
 `<sha>` · <single pass | parallel> · <n> Major · <n> Minor · <n> UX · <n> Nitpick · <n> Question
 
-| #  | Sev   | Finding (≤ 8 words) | Conf      | Where         |
-| -- | ----- | ------------------- | --------- | ------------- |
-| M1 | Major | <symptom>           | confirmed | `file.tsx:71` |
+| #  | Impact | Likelihood | Effort | Finding (≤ 8 words) | Conf      | Where         |
+| -- | ------ | ---------- | ------ | ------------------- | --------- | ------------- |
+| M1 | Major  | occasional | S      | <symptom>           | confirmed | `file.tsx:71` |
 
 ### M1 · <Symptom as the user sees it>
 - **Expected** <one sentence from the doc>
+- **Trigger** <what has to happen for a user to hit it>
 - **Actual** <one sentence: what the user sees>
 - **Why** <one or two sentences: the cause>
 - **Trace** `a.tsx:3` → `b.ts:8`
@@ -66,7 +87,7 @@ Send the report in chat. When the user asks to save it, write it to their path o
 <sub>Steps: <crawled> · Not crawled: <skipped, why> · Flow doc: `<file>`</sub>
 ```
 
-- IDs: `M` Major, `m` Minor, `U` UX, `N` Nitpick, `Q` Question. Order by severity, confidence, step. Leave out empty levels.
+- IDs: `M` Major, `m` Minor, `U` UX, `N` Nitpick, `Q` Question. Order by impact, then likelihood (common first), then confidence, then step. Leave out empty levels.
 - A Question section has **Expected**, **Unknown** and **Settle** (what would answer it).
 - Confidence: `confirmed` (full path traced), `likely` (one link inferred), `suspected` (trace incomplete).
 - One cause is one finding; put its other symptoms under **Also**. Use short paths with line numbers.
