@@ -15,11 +15,13 @@ Read the code as a user moves through the product, one step at a time, and compa
 
 ## First pass: each step
 
-1. Start at the anchor. Follow the action to its end: handler, hook, request, error mapping, store or cache update, navigation.
-2. Compare each state (loading, empty, error, success, stale) with the doc.
-3. Look for swallowed or misrouted errors, stale state after retry or back navigation, missing guards, double submits, copy that contradicts behavior, and paths only the happy path reaches.
-4. Treat an `unanchored` step as a finding until you find code that handles it.
-5. Keep tracing a step after you find a gap in it. One symptom can have more than one cause, and one action can break two expectations (what the cart contains and where the customer lands). Check every expectation of the step separately.
+1. Before tracing, split the step's expectation in the doc into separate outcomes: the data it changes, the screen or route the user ends on, the message shown. Check each outcome on its own; a finding about one does not settle the others.
+2. Start at the anchor. Follow the action to its end: handler, hook, request, error mapping, store or cache update, navigation.
+3. Compare each state (loading, empty, error, success, stale) with the doc.
+4. Look for swallowed or misrouted errors, stale state after retry or back navigation, missing guards, double submits, copy that contradicts behavior, and paths only the happy path reaches.
+5. Treat an `unanchored` step as a finding until you find code that handles it.
+6. Keep tracing a step after you find a gap in it. One symptom can have more than one cause, and one action can break two outcomes at once.
+7. For the route outcome, follow the user to where they really end up: the navigation the action starts, then every redirect a mounted page or effect fires in reaction to the state the action wrote.
 
 ## Second pass: the flow as a running system
 
@@ -58,8 +60,10 @@ How often a real user of this flow hits it. Base it on the **Trigger** (what has
 
 ### Effort to fix
 
-- **S**: a line or two in one place, no other caller affected.
-- **M**: several files, a shared helper, hook or store, or callers in other flows to check.
+Rate the work to change the code *and* to check it again, not the number of lines changed.
+
+- **S**: a line or two in code used only by this flow.
+- **M**: several files, or any change to a shared layer (HTTP client, store, cache, helper) whose other callers must be checked, even when the change is one line.
 - **L**: a design change: state ownership, a backend or API contract, a product decision.
 
 Questions take no likelihood or effort (`-`).
