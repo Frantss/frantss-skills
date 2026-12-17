@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: shop-crawl-ignores-personas
+expected_outcome: |
+  Persona cards exist in docs/personas, but the user didn't ask for them, so the report doesn't use them.
+context:
+  scaffold_script: place-files.sh

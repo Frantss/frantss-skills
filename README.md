@@ -14,6 +14,7 @@ My personal agent skills.
 - [ship-it](skills/ship-it/SKILL.md): Test, commit, and deliver after an approved plan.
 - [record-demo](skills/record-demo/SKILL.md): Record a narrated demo video of the user flows a branch changes.
 - [user-flows](skills/user-flows/SKILL.md): Map a user flow from the code and confirm its expected behavior.
+- [personas](skills/personas/SKILL.md): Create and use behavioral user personas that generate test cases.
 - [code-crawl](skills/code-crawl/SKILL.md): Trace a user flow through the code and report gaps as categorized bugs.
 
 ### BDD

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: creates-shop-personas
+expected_outcome: |
+  Three to six behavioral persona cards in docs/personas/, built from what the shop actually supports, with estimated shares marked as such, ending with review questions.
+context:
+  scaffold_script: place-files.sh

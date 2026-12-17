@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: maps-with-personas
+expected_outcome: |
+  A flow doc whose branches include persona-tagged cases from the cards: Ana's second order right after the first, Mei's account-then-checkout with a removed card, Leo's Express choice surviving back navigation.
+context:
+  scaffold_script: place-files.sh

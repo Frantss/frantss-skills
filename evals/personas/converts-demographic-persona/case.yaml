@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: converts-demographic-persona
+expected_outcome: |
+  The run explains that the given traits don't say what Karen does in the shop, turns what can be inferred into behaviors (two kids → possibly more items or repeat orders) labeled as assumptions, and asks for behaviors, without using gender or income as drivers.
+context:
+  scaffold_script: place-files.sh

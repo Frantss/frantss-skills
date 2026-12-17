@@ -13,6 +13,10 @@ Read the code as a user moves through the product, one step at a time, and compa
 - When the doc's `Commit` differs from `HEAD`, check its anchors again first.
 - Crawl in a single pass. When the user asks for a parallel crawl, give step groups to subagents with the flow doc and this file, then merge: remove duplicates, verify each Major yourself, align severities.
 
+## Personas
+
+When the user asks to crawl as a persona or with personas, read their cards first (see the `personas` skill). Add their scenarios to the steps and branches you trace, name the persona in each **Trigger** it explains, and rate **Likelihood** for the persona and overall when they differ: `common for Mei · rare overall`. Without that request, ignore persona cards.
+
 ## First pass: each step
 
 1. Before tracing, split the step's expectation in the doc into separate outcomes: the data it changes, the screen or route the user ends on, the message shown. Check each outcome on its own; a finding about one does not settle the others.

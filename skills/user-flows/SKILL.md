@@ -22,6 +22,8 @@ Find the entry point (a route, page, command or trigger) and follow the flow for
 
 Write each step as a user action and the system's response, with `file:line` anchors. Keep the doc readable without the code. Check domain terms against the project's glossary when one exists.
 
+When the user asks to map the flow with personas, read their cards (see the `personas` skill): add the branches their data and habits produce, tag each with the persona's name, and ask which ones the user wants to keep.
+
 ## 2. Interview the user
 
 Show the draft and ask in batches of two or three questions; use a choice tool when answers are discrete. Ask about steps where the draft guessed, behavior that looks surprising ("the card error stays after you switch to a saved card; intended?"), edge cases with no code, and scope. Do not ask what the code settles clearly. Stop when each step has an expectation the user stated or accepted.

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: reviews-stale-personas
+expected_outcome: |
+  The review flags Leo's gift-card and gift-wrap scenarios as relying on features the app doesn't have, proposes edits instead of silently deleting them, and updates Last reviewed only on cards it checked.
+context:
+  scaffold_script: place-files.sh
