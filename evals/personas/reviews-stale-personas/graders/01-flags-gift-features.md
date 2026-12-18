@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-The review flags Leo's gift-card and gift-wrap scenarios as relying on features that don't exist in the app, citing that the code has no such feature.
+The review flags that Leo's situation relies on gift wrapping, a gift note and paying with a gift card, which the app does not support, citing that the code has no such feature.

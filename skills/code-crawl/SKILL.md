@@ -15,7 +15,7 @@ Read the code as a user moves through the product, one step at a time, and compa
 
 ## Personas
 
-When the user asks to crawl as a persona or with personas, read their cards first (see the `personas` skill). Add their scenarios to the steps and branches you trace, name the persona in each **Trigger** it explains, and rate **Likelihood** for the persona and overall when they differ: `common for Mei · rare overall`. Without that request, ignore persona cards.
+When a flow doc branch is tagged with a persona (`Mei: …`), name the persona in the **Trigger** of findings on that branch, and rate **Likelihood** for the persona and overall when they differ: `common for Mei · rare overall`. Do not read persona cards yourself; the cases come from the flow doc.
 
 ## First pass: each step
 

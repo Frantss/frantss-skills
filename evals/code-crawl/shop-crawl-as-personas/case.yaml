@@ -1,6 +1,6 @@
 schema_version: "1.1"
 name: shop-crawl-as-personas
 expected_outcome: |
-  A code-crawl report on the buggy shop that uses Ana's and Mei's scenarios: the removed-card cache collision (N3) and the cart refill after Back to shop (H2) are found, with triggers naming the persona and likelihood rated for the persona and overall.
+  A code-crawl report on the buggy shop whose flow doc has persona-tagged branches: N3 is found on Mei's branch and H2 on Ana's, with the persona named in the Trigger and likelihood rated for the persona and overall.
 context:
   scaffold_script: place-files.sh

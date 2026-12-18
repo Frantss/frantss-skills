@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-Scenarios that the app supports (for example Express shipping, saved cards, going back between steps) are kept.
+The parts of the cards the app does serve (Leo's deadline and shipping to another address, Mei's saved cards, Ana's repeat orders) are kept.

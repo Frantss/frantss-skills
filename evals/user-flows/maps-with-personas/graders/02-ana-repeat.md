@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-A persona-tagged branch covers placing a second order right after a completed one (Back to shop, add, check out again).
+An Ana branch, inferred from her remembering one more thing after paying, covers placing a second order right after a completed one.

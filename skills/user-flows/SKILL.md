@@ -22,7 +22,7 @@ Find the entry point (a route, page, command or trigger) and follow the flow for
 
 Write each step as a user action and the system's response, with `file:line` anchors. Keep the doc readable without the code. Check domain terms against the project's glossary when one exists.
 
-When the user asks to map the flow with personas, read their cards (see the `personas` skill): add the branches their data and habits produce, tag each with the persona's name, and ask which ones the user wants to keep.
+When the user asks to map the flow with personas, read their cards (see the `personas` skill). The cards describe situations, not behaviors: for each persona, infer what they would do in this flow and why, citing the card line, and add each inference as a branch tagged `<Persona>: <reason>`, with an anchor like any other branch. Ask the user which persona branches to keep.
 
 ## 2. Interview the user
 

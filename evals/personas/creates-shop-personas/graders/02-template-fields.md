@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-Every card has Goal, Share, Data, Habits, Constraints, Scenarios, Sources, Open questions and a Last reviewed line.
+Every card has Situation, Goal, Context, Constraints, Share, Sources and a Last reviewed line.

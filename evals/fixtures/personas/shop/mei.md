@@ -1,23 +1,10 @@
-# Mei: tidies her account, then shops
+# Mei: replaced her bank card after a fraud scare
 
-- Goal: "Make sure the right card is on file before I buy anything."
+- Situation: Her old card was compromised last week and the bank sent a new one. Several shops, this one included, still have the old card saved.
+- Goal: "Buy a few things for the flat without the old card ever being charged."
+- Context: Has three cards saved here, one of them the compromised card and one expiring this month; shops on her laptop in one sitting.
+- Constraints: Careful with money right now; stops if anything looks wrong about which card will be charged.
 - Share: ~15% of accounts (guess)
-- Data: 3 saved cards, one of them removed last week and one expiring this month; 2 addresses
-- Habits: visits Account → Payment methods to remove old cards before shopping · then goes straight to checkout in the same session · picks a saved card rather than typing one
-- Constraints: careful about which card is charged
+- Sources: assumption
 
-## Scenarios
-
-- Removes an old card in Account, then checks out in the same session → only her active cards are offered at payment.
-- Pays with the card that expires at the end of this month → the card is accepted.
-- Switches between saved cards on the payment step → the review shows the card she chose.
-
-## Sources
-
-- assumption
-
-## Open questions
-
-- How often do people manage cards right before buying?
-
-Last reviewed: 2026-12-01 against `fixture`
+Last reviewed: 2026-12-01
