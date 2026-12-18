@@ -13,7 +13,19 @@ Personas feed `user-flows`. A flow doc holds the specific cases; personas are on
 
 Describe the person's circumstances, goals and pressures: household, what they already have in the product, why they came today, what is going on around them, and what would make them stop. Every line must be able to change what an agent tries.
 
-Do not write behaviors, habits, steps or scenarios on the card. Do not mention product features ("uses the coupon field"); describe the need ("gets discount codes from a newsletter"). Never use gender, ethnicity, religion or other protected traits as a driver, and never copy a real customer.
+Do not write behaviors, habits, steps or scenarios on the card, and do not mention product features. Test every line before you keep it: **would this line still be true if the product did not exist?**
+
+| Fails (behavior or feature) | Passes (circumstance) |
+|---|---|
+| Leaves mid-checkout and comes back later | Shops on the train; the signal drops between stations |
+| Reorders right after paying | Restocks every week and usually forgets one thing |
+| Wants to reach the free-delivery threshold | Watches every dollar this month |
+| Uses the coupon field | Gets a discount code in a weekly newsletter |
+| Removes old cards before buying | Her card was stolen last week; the bank sent a new one |
+
+Rewrite a failing line as the circumstance behind it, or drop it. Frequency, interruptions, devices and money pressure are circumstances; say them as facts of the person's life, so they still reach those cases. Do not derive a trait from income, age or family role ("cares about time more than money" because of a salary); state it only when the user gave it.
+
+Never use gender, ethnicity, religion or other protected traits as a driver, and never copy a real customer.
 
 ```md
 # <Name>: <one-line situation>
@@ -37,7 +49,7 @@ One card per persona in `docs/personas/<slug>.md` in the project repository, plu
 1. Learn what varies in the product from the code: roles, entities and their counts (participants, items, saved cards, addresses), money features, flows that share data. Do not put features on the cards; use them to pick situations that will reach them.
 2. Ask what the user knows: segments, analytics, support themes. Ask for aggregates only. With no data, mark shares as estimates.
 3. Propose three to six people whose situations together reach the variation you found. Show a table: persona × what their situation would plausibly lead to. The table is for review; do not copy it onto the cards.
-4. Write the cards. When the user cannot answer during the run, write them as drafts and end with at most three questions.
+4. Write the cards, then run the line test above on every line and fix the failures. When the user cannot answer during the run, write them as drafts and end with at most three questions.
 
 ## Use a persona
 
